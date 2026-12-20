@@ -2,7 +2,8 @@
 
 海思 **Hi3798CV200** 机顶盒 SoC 的 **AArch64 Linux 6.18.y** + **Trusted Firmware-A (BL31)** 开源适配项目，面向通用 Debian 12 / 13 ARM64 系统（原 6.12.y 分支已归档停止维护）。
 
-- **固件与内核更新包**：[Releases](https://github.com/HiSilicon-Development/firmware/releases/tag/kernel)
+- **完整线刷包**：[Releases](https://github.com/HiSilicon-Development/firmware/releases/latest)
+- **在线升级（APT 软件源）**：[repo](https://github.com/HiSilicon-Development/repo)（`dvbip-*` 仅限 DVBIP-1001/1002/1004/1006 安装）
 - **源码同步与编译**：[manifest](https://github.com/HiSilicon-Development/manifest) · [build](https://github.com/HiSilicon-Development/build)
 - **交流企鹅群**：[1121762879](https://qm.qq.com/q/6nYIaOoW6Q)
 
@@ -39,17 +40,10 @@ Hi3798CV200 是海思面向 4K 超高清机顶盒的 64 位 ARMv8-A SoC。本项
 
 ---
 
-## 快速安装与升级
+## 安装与升级
 
-### 已有系统在线升级内核
-1. 在 [Releases](https://github.com/HiSilicon-Development/firmware/releases/tag/kernel) 下载与本机型号（及 1004 射频版本）匹配的 `update-*.tar.gz` 并核对 `SHA256SUMS`。
-2. 解压后先执行预检：`sudo sh update.sh --check`。
-3. 预检通过后执行安装：`sudo sh update.sh`，完成后重启生效。
-
-### 首次安装（HiTool 全量刷机）
-1. 选择对应机型与射频版本的 `full.xml`、`bootargs`、内核容器与 `rootfs.img`。
-2. 在 HiTool 首选项中**关闭“启动自动更新 bootargs 中分区表信息”**，防止破坏分区表。
-3. 保持 `deviceinfo` / `hwconfig` 分区**不勾选**，保留本机原厂 MAC 与序列号。
+- **首次刷机**：前往 [firmware Releases](https://github.com/HiSilicon-Development/firmware/releases/latest) 下载对应机型与射频版本的完整线刷包并按其说明操作。
+- **已有系统升级**：前往 [repo](https://github.com/HiSilicon-Development/repo) 接入官方 APT 源后执行 `sudo apt update && sudo apt upgrade`。
 
 ---
 

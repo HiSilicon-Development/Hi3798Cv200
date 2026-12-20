@@ -74,7 +74,7 @@ DVB-IP100x 系列芯片在出厂阶段均已熔断一次性可编程熔丝（OTP
 | **3D GPU** | `panfrost`（`hisilicon,hi3798cv200-mali`） | `/dev/dri/renderD128` | 200–675 MHz 六档 OPP，读取 `SYSCTRL_SVB` 自动分档调压（FF/TT/SS），低频安全软复位 |
 | **显示与 HDMI 2.0** | `histb-vdp`、`histb-hdmi` | `/dev/dri/cardN`、`/dev/cec0` | `G0` 图形层 + `V0/V1` 视频叠加层（NV12/P010、ZME 缩放、BT.601/709/2020）；HDMI 最高 4K60、SCDC、CEC、HDCP 1.4/2.2 |
 | **HiVXE 2.0 媒体** | `histb-vdec`、`histb-vpss`、`histb-venc`、`histb-jpgd/jpge` | `/dev/videoN`、`/dev/mediaN` | 标准 V4L2 Request / M2M 硬解、H.264 硬编、JPEG 硬编解与四场硬件 DEI，配套 FFmpeg 9.1 |
-| **DVB-C 与硬件解扰** | `mxl214` / `hi3130`+`r858`、`histb-dmx` | `/dev/dvb/adapterN/{frontend0,demux0,dvr0,ca*}` | 32 槽 CSA2 明文 CW 及配合 TF-A ADVCA SiP（`0xc200a001`）的硬件 KeyLadder（`HISTB_CA_SET_PID`/`SET_DESCR_ENC`/`SET_SK`、`ca_exclusive`、`descrambled_record_mode`），兼容 `oscam-histb` |
+| **DVB-C 与硬件解扰** | `mxl214` / `hi3130`+`r858`、`histb-dmx` | `/dev/dvb/adapterN/{frontend0,demux0,dvr0,ca*}` | 32 槽 CSA2 明文 CW 及配合 TF-A ADVCA SiP（`0xc200a001`）的硬件 KeyLadder（`HISTB_CA_SET_PID`/`SET_DESCR_ENC`/`SET_SK`、`ca_exclusive`、`descrambled_record_mode`） |
 | **音频（模拟/HDMI/光纤）** | `hi3798cv200-aiao`、`tianlai`、`snd-soc-spdif-tx` | `/dev/snd/*` | 模拟立体声、HDMI I2S 与 S/PDIF 光纤（32–192 kHz、`S16_LE`/`S32_LE` 及 AC-3/DTS 源码直通；三路互斥使用） |
 | **智能卡 / 红外 / 串口** | `hi3798cv200-sci`、`ir-hix5hd2`、`amba-pl011` | `/dev/ttySCI0`、`/dev/lirc0`、`/dev/ttyAMA0` | ISO 7816 T=0/T=1；红外内置 `rc-gehua`；UART0 固定 115200 8N1 控制台 |
 | **存储与网络** | `dw_mmc-hi3798cv200`、`hix5hd2_gmac`、`realtek` PHY | `/dev/mmcblk0`、`eth0` | eMMC DDR52 / HS400；千兆以太网，通用 `hardware-identity.service` 自动继承原厂 MAC |
